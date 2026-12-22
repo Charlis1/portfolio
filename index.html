@@ -3,661 +3,398 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0c100d">
-  <meta name="description" content="Charles — a fourth-year BSIT student seeking an IT internship, with hands-on academic projects and technical training.">
-  <title>Charles Portfolio</title>
+  <meta name="theme-color" content="#070b0a">
+  <meta name="description" content="Charles — Information Technology professional focused on networking, IT support, and web development. BSIT student at Saint Joseph College, Class of 2027.">
+  <title>Charles · Information Technology Professional</title>
 
-  <style>
-@property --border-angle {
-      syntax: "<angle>";
-      initial-value: 0deg;
-      inherits: false;
-    }
-    :root {
-      --forest: #101713;
-      --forest-2: #18251c;
-      --green: #7ee34f;
-      --mint: #1d2b20;
-      --paper: #0c100d;
-      --white: #151c17;
-      --ink: #e8f0e9;
-      --muted: #a0afa3;
-      --line: #29352c;
-      --shadow: 0 18px 45px rgba(23,60,48,.09);
-      --radius: 22px;
-    }
-    @keyframes hero-border-light {
-      to { --border-angle: 360deg; }
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0; background: var(--paper); color: var(--ink);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      line-height: 1.65;
-    }
-    a { color: inherit; text-decoration: none; }
-    .wrap { width: min(1100px, calc(100% - 40px)); margin: auto; }
-    header {
-      position: sticky; top: 0; z-index: 10; background: rgba(12,16,13,.88);
-      backdrop-filter: blur(14px); border-bottom: 1px solid rgba(126,227,79,.16);
-    }
-    nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-    .brand { font-weight: 850; letter-spacing: -.04em; color: #f1f5ef; font-size: 1.15rem; }
-    .brand span { color: #7ee34f; }
-    .navlinks { display: flex; gap: 25px; align-items: center; color: #a0afa3; font-size: .92rem; }
-    .navlinks a:hover { color: var(--green); }
-    .menu { display: none; border: 1px solid var(--line); background: white; border-radius: 10px; padding: 8px 12px; color: var(--forest); }
-    .hero {
-      padding: 100px 0 88px; overflow: hidden; position: relative;
-      background:
-        radial-gradient(ellipse at 82% 12%, rgba(183, 207, 174, .32), transparent 34%),
-        linear-gradient(180deg, #f4f7ef 0%, #eaf1e8 100%);
-    }
-    .hero:before {
-      content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .28;
-      background-image: linear-gradient(rgba(126,227,79,.075) 1px, transparent 1px),
-                        linear-gradient(90deg, rgba(126,227,79,.075) 1px, transparent 1px);
-      background-size: 42px 42px;
-      mask-image: linear-gradient(90deg, transparent 35%, #000 100%);
-    }
-    .hero-grid { position: relative; }
-    .hero-grid { display: grid; grid-template-columns: 1.35fr .65fr; gap: 60px; align-items: center; }
-    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: #355c2b; font-weight: 800; font-size: .82rem; letter-spacing: .08em; text-transform: uppercase; }
-    .eyebrow:before { content: ""; width: 25px; height: 2px; background: var(--green); }
-    h1 { font-size: clamp(2.8rem, 7vw, 5.4rem); line-height: 1.02; letter-spacing: -.065em; margin: 18px 0 22px; color: var(--forest); }
-    h1 span { color: #355c2b; }
-    .intro { max-width: 620px; color: #56625a; font-size: 1.08rem; margin-bottom: 30px; }
-    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
-    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 19px; border-radius: 999px; font-weight: 700; font-size: .92rem; transition: .2s; }
-    .btn-primary { background: linear-gradient(120deg, #6acb42, #8bea5b); color: #0d160e; box-shadow: 0 8px 20px rgba(126,227,79,.18); }
-    .btn-primary:hover { background: var(--forest-2); transform: translateY(-2px); }
-    .btn-light { border: 1px solid #35473a; color: #e5eee6; background: #151d17; }
-    .btn-light:hover { border-color: var(--green); transform: translateY(-2px); }
-    .hero .btn-primary {
-      --border-angle: 0deg;
-      --button-bg: #183522;
-      background:
-        linear-gradient(180deg, var(--button-bg), var(--button-bg)) padding-box,
-        conic-gradient(from var(--border-angle), transparent 0deg 270deg, rgba(126,227,79,.55) 292deg, #7eff36 318deg, #f4ffe9 334deg, #7eff36 348deg, transparent 360deg) border-box;
-      border: 3px solid transparent; color: #fff;
-      box-shadow: 0 8px 18px rgba(16,23,19,.24);
-      animation: hero-border-light 8s linear infinite;
-    }
-    .hero .btn-primary:hover { --button-bg: #244b2c; }
-    .hero .btn-light {
-      --border-angle: 0deg;
-      --button-bg: #f7faf4;
-      background:
-        linear-gradient(180deg, var(--button-bg), var(--button-bg)) padding-box,
-        conic-gradient(from var(--border-angle), transparent 0deg 270deg, rgba(126,227,79,.55) 292deg, #7eff36 318deg, #f4ffe9 334deg, #7eff36 348deg, transparent 360deg) border-box;
-      border: 3px solid transparent; color: #18251c;
-      animation: hero-border-light 8s linear infinite;
-    }
-    .hero .btn-light:hover { --button-bg: #e4eedf; }
-    .hero .btn:focus-visible { outline: 3px solid #355c2b; outline-offset: 3px; }
-    .hero .actions { flex-wrap: nowrap; }
-    .hero-card {
-      --border-angle: 0deg;
-      background:
-        linear-gradient(145deg, #17251a 0%, #1c3522 58%, #27472b 100%) padding-box,
-        conic-gradient(from var(--border-angle), transparent 0deg 270deg, rgba(126,227,79,.55) 292deg, #7eff36 318deg, #f4ffe9 334deg, #7eff36 348deg, transparent 360deg) border-box;
-      color: white; border-radius: 30px; padding: 30px; min-height: 330px;
-      position: relative; overflow: hidden; box-shadow: 0 24px 55px rgba(23,60,48,.20), 0 0 20px rgba(126,227,79,.32);
-      border: 3px solid transparent;
-      animation: hero-border-light 14s linear infinite;
-    }
-    .hero-card:before {
-      background: radial-gradient(circle, rgba(210,232,210,.15), transparent 68%);
-      border: 1px solid rgba(255,255,255,.16);
-    }
-    .hero-card:before, .hero-card:after { content: ""; position: absolute; border: 1px solid rgba(255,255,255,.15); border-radius: 50%; }
-    .hero-card:before { width: 260px; height: 260px; right: -95px; top: -90px; }
-    .hero-card:after { width: 190px; height: 190px; right: -55px; top: -55px; }
-    .monogram { width: 76px; height: 76px; display: grid; place-items: center; border-radius: 24px; background: #7ee34f; color: #101713; font-size: 2rem; font-weight: 900; letter-spacing: -.08em; }
-    .hero-card h2 { margin: 28px 0 6px; font-size: 1.45rem; letter-spacing: -.03em; }
-    .hero-card p { color: #c0d0c2; margin: 0; max-width: 240px; font-size: .95rem; }
-    .card-tag { display: inline-block; margin-top: 25px; border: 1px solid rgba(255,255,255,.25); border-radius: 99px; padding: 6px 11px; font-size: .75rem; color: #d8ead9; }
-    section { padding: 78px 0; }
-    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 25px; margin-bottom: 32px; }
-    .kicker { color: var(--green); font-weight: 800; text-transform: uppercase; letter-spacing: .13em; font-size: .75rem; }
-    h2.section-title { color: #edf4ee; font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -.055em; line-height: 1.1; margin: 8px 0 0; }
-    .section-note { color: var(--muted); max-width: 420px; margin: 0; font-size: .95rem; }
-    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
-    .panel { background: #141b16; border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; box-shadow: 0 8px 25px rgba(23,60,48,.035); }
-    .panel h3 { color: #edf4ee; margin: 0 0 10px; font-size: 1.15rem; }
-    .panel p { color: var(--muted); margin: 0; }
-    .focus-list { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 20px; }
-    .chip { border-radius: 99px; background: #1a2a1d; color: #a9e994; padding: 7px 12px; font-size: .82rem; font-weight: 650; }
-    .personal-skills {
-      margin-top: 28px; padding: 18px 22px;
-      background: #141b16; border: 1px solid var(--line); border-left: 3px solid var(--green);
-      border-radius: 0 16px 16px 0;
-    }
-    .personal-skills h3 { margin: 0; color: #edf4ee; font-size: 1rem; }
-    .personal-skills .focus-list { margin-top: 12px; }
-    .projects {
-      background:
-        radial-gradient(ellipse at 5% 10%, rgba(185,211,187,.22), transparent 30%),
-        #edf3eb;
-      border-top: 1px solid #e3ebe0; border-bottom: 1px solid #e3ebe0;
-    }
-    .projects h2.section-title { color: #101713; }
-    .projects .section-note { color: #5c685f; }
-    .project-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
-    .project { background: #141b16; border: 1px solid #29382d; border-radius: var(--radius); overflow: hidden; transition: .22s; }
-    .project:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
-    .project-art {
-      height: 170px; padding: 22px; display: flex; align-items: end; position: relative; overflow: hidden;
-      background:
-        radial-gradient(circle at 78% 18%, rgba(255,255,255,.65) 0 2px, transparent 3px),
-        linear-gradient(135deg, #e4eee1, #b8d2c1);
-    }
-    .project-art img {
-      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
-      filter: brightness(.72) saturate(.85);
-    }
-    .project-art:after { z-index: 2; }
-    .project-art:before { z-index: 2; }
-    .project-art:before {
-      content: ""; position: absolute; width: 145px; height: 145px; right: 48px; bottom: -92px;
-      border: 1px solid rgba(126,227,79,.22); border-radius: 70% 0 70% 0; transform: rotate(-35deg);
-      box-shadow: 16px -16px 0 -15px rgba(126,227,79,.25), 32px -32px 0 -31px rgba(126,227,79,.18);
-    }
-    .project:nth-child(2) .project-art { background: linear-gradient(135deg, #1b2c2c, #142020); }
-    .project:nth-child(3) .project-art { background: linear-gradient(135deg, #2a3020, #1b2418); }
-    .project-art:after { content: ""; position: absolute; width: 190px; height: 190px; border: 1px solid rgba(126,227,79,.18); border-radius: 40px; transform: rotate(35deg); right: 25px; top: -75px; }
-    .project-number { font-size: 3.4rem; line-height: 1; font-weight: 900; letter-spacing: -.08em; color: rgba(126,227,79,.78); z-index: 3; }
-    .project-body { padding: 24px; }
-    .project-type { color: var(--green); font-size: .72rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
-    .project h3 { color: #edf4ee; margin: 7px 0 9px; font-size: 1.22rem; line-height: 1.3; }
-    .project p { color: var(--muted); margin: 0; font-size: .92rem; }
-    .project-footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 20px; }
-    .tech { color: #9cad9f; font-size: .78rem; font-weight: 650; }
-    .project-link {
-      display: inline-flex; align-items: center; justify-content: center;
-      min-height: 38px; padding: 8px 13px;
-      border: 1px solid var(--green); border-radius: 8px;
-      background: #1b2a1e; color: var(--green);
-      font-size: .85rem; font-weight: 800;
-      transition: .2s ease;
-    }
-    .project-link:hover { background: var(--green); color: #101713; transform: translateY(-2px); }
-    .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .skill-card {
-      background: linear-gradient(145deg, #151d17 0%, #101612 100%);
-      border: 1px solid var(--line); border-radius: 18px; padding: 23px;
-      transition: transform .2s, box-shadow .2s, border-color .2s;
-    }
-    .skill-card:hover { transform: translateY(-4px); border-color: #527d45; box-shadow: var(--shadow); }
-    .skill-card .symbol { color: var(--green); font-size: 1.35rem; font-weight: 900; }
-    .skill-card h3 { color: #edf4ee; margin: 9px 0 7px; font-size: 1.05rem; }
-    .skill-card p { color: var(--muted); font-size: .88rem; margin: 0; }
-    .cert-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
-    .cert-grid > .cert-card:only-child { grid-column: 1 / -1; width: 96%; justify-self: center; }
-    .cert-card { background: #141b16; border: 1px solid var(--line); border-radius: 18px; padding: 24px; }
-    .cert-card h3 { color: #edf4ee; margin: 0 0 14px; font-size: 1.1rem; }
-    .cert-list { list-style: none; display: grid; gap: 12px; margin: 0; padding: 0; }
-    .cert-list li { color: var(--muted); font-size: .9rem; }
-    .cert-list a { color: #a9e994; text-decoration: underline; text-underline-offset: 3px; }
-    .cert-list a:hover { color: var(--green); }
-    .cert-date { white-space: nowrap; color: #87988a; font-size: .8rem; }
-    .cisco-cert-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-    .cisco-cert-item { min-width: 0; padding: 14px; background: #101612; border: 1px solid var(--line); border-radius: 14px; }
-    .certificate-image {
-      aspect-ratio: 1; display: grid; place-items: center; margin-bottom: 12px;
-      border: 1px dashed #527d45; border-radius: 9px;
-      background: linear-gradient(145deg, #1a2a1d, #111713); color: #a0afa3;
-      font-size: .8rem; text-align: center;
-      overflow: hidden;
-    }
-    .certificate-image img { display: block; width: 100%; height: 100%; object-fit: contain; }
-    .cisco-cert-item h4 { margin: 0 0 5px; font-size: .95rem; line-height: 1.35; }
-    .cisco-cert-item h4 a { color: #edf4ee; }
-    .cisco-cert-item h4 a:hover { color: var(--green); }
-    .cisco-cert-item .cert-date { display: block; margin-bottom: 8px; }
-
-    /* ===== Moving light border for all big boxes ===== */
-    .panel, .project, .skill-card, .cert-card {
-      --border-angle: 0deg;
-      --ring: conic-gradient(from var(--border-angle), transparent 0deg 270deg, rgba(126,227,79,.55) 292deg, #7eff36 318deg, #f4ffe9 334deg, #7eff36 348deg, transparent 360deg);
-      border: 2px solid transparent;
-      animation: hero-border-light 10s linear infinite;
-    }
-    .panel, .cert-card {
-      background:
-        linear-gradient(#141b16, #141b16) padding-box,
-        conic-gradient(from var(--border-angle), transparent 0deg 270deg, rgba(126,227,79,.55) 292deg, #7eff36 318deg, #f4ffe9 334deg, #7eff36 348deg, transparent 360deg) border-box;
-    }
-    .project {
-      background:
-        linear-gradient(#141b16, #141b16) padding-box,
-        conic-gradient(from var(--border-angle), transparent 0deg 270deg, rgba(126,227,79,.55) 292deg, #7eff36 318deg, #f4ffe9 334deg, #7eff36 348deg, transparent 360deg) border-box;
-    }
-    .skill-card {
-      background:
-        linear-gradient(145deg, #151d17 0%, #101612 100%) padding-box,
-        conic-gradient(from var(--border-angle), transparent 0deg 270deg, rgba(126,227,79,.55) 292deg, #7eff36 318deg, #f4ffe9 334deg, #7eff36 348deg, transparent 360deg) border-box;
-    }
-    .skill-card:hover { border-color: transparent; }
-    /* stagger so boxes don't all spin in sync */
-    .about-grid .panel:nth-child(2), .project:nth-child(2), .skill-card:nth-child(2), .cert-card:nth-child(2) { animation-delay: -2.5s; }
-    .project:nth-child(3), .skill-card:nth-child(3) { animation-delay: -5s; }
-    .skill-card:nth-child(4) { animation-delay: -7.5s; }
-    .skill-card:nth-child(5) { animation-delay: -1.5s; }
-    .skill-card:nth-child(6) { animation-delay: -4s; }
-    /* ================================================= */
-
-    .reveal-ready .reveal { opacity: 0; transition: opacity .65s ease; }
-    .reveal-ready .reveal.is-visible { opacity: 1; }
-    .contact {
-      background:
-        radial-gradient(circle at 90% 15%, rgba(135,177,143,.22), transparent 25%),
-        linear-gradient(125deg, #102d23, #1c4937 70%, #245844);
-      color: white; position: relative; overflow: hidden;
-    }
-    .contact:after {
-      content: ""; position: absolute; width: 310px; height: 310px; right: -105px; bottom: -190px;
-      border: 1px solid rgba(222,240,222,.18); border-radius: 70% 0 70% 0; transform: rotate(-35deg);
-      box-shadow: -24px -24px 0 -23px rgba(222,240,222,.18), -48px -48px 0 -47px rgba(222,240,222,.15);
-      pointer-events: none;
-    }
-    .contact .wrap { position: relative; z-index: 1; }
-    .contact .kicker { color: #9fe47d; }
-    .contact h2.section-title { color: white; }
-    .contact-copy { color: #b3c3b5; max-width: 550px; margin: 15px 0 25px; }
-    .contact .btn-light { background: transparent; color: white; border-color: rgba(255,255,255,.35); }
-    .contact .btn-light:hover { border-color: #7ee34f; }
-    footer { background: #080c09; color: #8c9d90; padding: 20px 0; font-size: .82rem; }
-    .footer-inner { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
-    @media (max-width: 900px) {
-      .cisco-cert-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-    @media (max-width: 760px) {
-      .hero { padding: 70px 0 55px; }
-      .hero-grid, .about-grid { grid-template-columns: 1fr; gap: 28px; }
-      .hero-card { min-height: 270px; }
-      .project-grid { grid-template-columns: 1fr; }
-      .cert-grid { grid-template-columns: 1fr; }
-      .skills-grid { grid-template-columns: 1fr 1fr; }
-      .section-head { display: block; }
-      .section-note { margin-top: 13px; }
-      .navlinks { display: none; position: absolute; top: 71px; left: 0; right: 0; padding: 18px 22px; background: #0c100d; border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; }
-      .navlinks.open { display: flex; }
-      .menu { display: inline-block; }
-    }
-    @media (max-width: 460px) {
-      .wrap { width: min(100% - 30px, 1100px); }
-      .hero .actions { width: 100%; gap: 8px; }
-      .hero .actions .btn {
-        flex: 1 1 0; min-width: 0; padding: 10px 6px;
-        font-size: clamp(.65rem, 3.5vw, .78rem); white-space: nowrap;
-      }
-      .skills-grid { grid-template-columns: 1fr; }
-      section { padding: 60px 0; }
-      .panel { padding: 23px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      .reveal-ready .reveal { opacity: 1; transition: none; }
-      .hero-card, .panel, .project, .skill-card, .cert-card { animation: none; }
-    }
-
-
-/* ===== Charles' profile introduction ===== */
-.hero {
-  padding: 88px 0 82px;
-  background:
-    radial-gradient(ellipse at 15% 45%, rgba(126, 227, 79, .10), transparent 38%),
-    radial-gradient(ellipse at 85% 10%, rgba(126, 227, 79, .07), transparent 32%),
-    #0c100d;
-  border-bottom: 1px solid #29352c;
-}
-.hero:before {
-  opacity: .16;
-  background-image:
-    linear-gradient(rgba(126,227,79,.08) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(126,227,79,.08) 1px, transparent 1px);
-}
-.hero-grid {
-  display: grid;
-  grid-template-columns: 270px minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(35px, 7vw, 85px);
-}
-.hero-photo-wrap {
-  position: relative;
-  width: 250px;
-  height: 250px;
-  display: grid;
-  place-items: center;
-  justify-self: center;
-}
-.profile-photo {
-  position: relative;
-  z-index: 1;
-  display: block;
-  width: 220px;
-  height: 220px;
-  object-fit: cover;
-  object-position: center;
-  border-radius: 50%;
-  border: 4px solid #7ee34f;
-  box-shadow: 0 0 0 10px rgba(126,227,79,.07), 0 0 42px rgba(126,227,79,.20);
-}
-.photo-glow {
-  position: absolute;
-  inset: 8px;
-  border: 1px solid rgba(126,227,79,.35);
-  border-radius: 50%;
-}
-.hero .eyebrow { color: #a9e994; }
-.hero h1 {
-  color: #f1f7f1;
-  font-size: clamp(2.65rem, 6vw, 4.8rem);
-}
-.hero h1 span { color: #7ee34f; }
-.hero .intro {
-  max-width: 680px;
-  color: #a0afa3;
-  font-size: 1.04rem;
-}
-.hero .actions { flex-wrap: wrap; }
-.hero .btn-primary {
-  background: #7ee34f;
-  color: #101713;
-  border: 1px solid #7ee34f;
-  animation: none;
-  box-shadow: 0 8px 24px rgba(126,227,79,.16);
-}
-.hero .btn-primary:hover {
-  background: #9af274;
-  color: #101713;
-  transform: translateY(-2px);
-}
-.hero .btn-light {
-  color: #e8f0e9;
-  background: #151c17;
-  border: 1px solid #405344;
-  animation: none;
-}
-.hero .btn-light:hover {
-  background: #1d2b20;
-  border-color: #7ee34f;
-}
-.hero .btn:focus-visible {
-  outline: 3px solid #7ee34f;
-  outline-offset: 4px;
-}
-.hero-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 9px;
-  margin-top: 25px;
-}
-.hero-tags span {
-  padding: 6px 11px;
-  border: 1px solid #344638;
-  border-radius: 999px;
-  color: #b9d9ad;
-  background: rgba(26,42,29,.55);
-  font-size: .78rem;
-  font-weight: 650;
-}
-@media (max-width: 760px) {
-  .hero { padding: 65px 0 58px; }
-  .hero-grid {
-    grid-template-columns: 1fr;
-    gap: 30px;
-    text-align: center;
-  }
-  .hero-photo-wrap { width: 210px; height: 210px; }
-  .profile-photo { width: 185px; height: 185px; }
-  .hero .eyebrow { justify-content: center; }
-  .hero .intro { margin-left: auto; margin-right: auto; }
-  .hero .actions, .hero-tags { justify-content: center; }
-}
-@media (max-width: 460px) {
-  .hero .actions { width: 100%; }
-  .hero .actions .btn {
-    flex: 1 1 0;
-    min-width: 0;
-    padding: 10px 12px;
-    font-size: .78rem;
-    white-space: nowrap;
-  }
-}
-
-  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
-  <header>
-    <nav class="wrap">
-      <a class="brand" href="#home">CHARLES<span>.</span></a>
-      <button class="menu" id="menuButton" aria-label="Toggle navigation" aria-expanded="false">Menu</button>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="siteHeader">
+    <nav class="wrap nav" aria-label="Primary">
+      <a class="brand" href="#home" aria-label="Charles — home">CHARLES<span>.</span></a>
+
+      <button class="menu-toggle" id="menuButton" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+
       <div class="navlinks" id="navLinks">
-        <a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#certifications">Certifications</a><a href="#contact">Contact</a>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#certifications">Certifications</a>
+        <a class="nav-cta" href="#contact">Contact</a>
       </div>
     </nav>
   </header>
 
-  <main>
+  <main id="main">
     <section class="hero" id="home">
       <div class="wrap hero-grid">
         <div class="hero-intro">
-          <div class="eyebrow">Fourth-Year BSIT Student · IT Internship Candidate</div>
-          <h1>Charles<br><span>Information Technology Student</span></h1>
+          <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span>Information Technology Professional</p>
+          <h1>Charles.<br><span>Building reliable technology solutions.</span></h1>
           <p class="intro">
-            I'm a fourth-year Bachelor of Science in Information Technology student
-            at Saint Joseph College, expected to graduate in 2027. I'm interested
-            in networking, IT support, and technology. I enjoy learning new skills,
-            solving technical problems, and building practical projects.
+            I'm a fourth-year Bachelor of Science in Information Technology student at
+            Saint Joseph College, graduating in 2027. I focus on networking, IT support,
+            and web development, with a professional approach to solving technical
+            problems and delivering practical, dependable work.
           </p>
           <div class="actions">
-            <a class="btn btn-primary" href="#projects">Explore my projects</a>
+            <a class="btn btn-primary" href="#projects">View my work</a>
             <a class="btn btn-light" href="#contact">Get in touch</a>
           </div>
-          <div class="hero-tags">
+          <div class="hero-tags" aria-label="Core focus areas">
             <span>Networking</span>
             <span>IT Support</span>
             <span>Web Development</span>
           </div>
         </div>
 
-        <div class="hero-visual" aria-label="Technology artwork and internship availability">
+        <div class="hero-visual" aria-label="Technology artwork representing systems, networking, and support">
           <div class="visual-frame">
-            <div class="visual-topline"><span>TECHNOLOGY · SYSTEMS · SUPPORT</span><span class="visual-index">01 / 03</span></div>
-            <img src="image/sample-image.svg" alt="Abstract green glass interface with connected technology systems">
-            <div class="visual-caption"><span>Curious by nature.</span><span>Building practical IT skills.</span></div>
+            <div class="visual-topline">
+              <span>TECHNOLOGY · SYSTEMS · SUPPORT</span>
+              <span class="visual-index">PORTFOLIO</span>
+            </div>
+            <img src="image/sample-image.svg" alt="Abstract green glass interface with connected technology systems" width="1200" height="800">
+            <div class="visual-caption">
+              <span>Curious by nature.</span>
+              <span>Focused on practical results.</span>
+            </div>
           </div>
-          <div class="visual-badge visual-badge-status"><span class="availability-dot"></span><span>Open to IT internship</span></div>
-          <div class="visual-badge visual-badge-degree"><span class="badge-label">CURRENTLY STUDYING</span><strong>BSIT · Class of 2027</strong></div>
+          <div class="visual-badge visual-badge-status">
+            <span class="availability-dot" aria-hidden="true"></span>
+            <span>Open to professional opportunities</span>
+          </div>
+          <div class="visual-badge visual-badge-degree">
+            <span class="badge-label">EDUCATION</span>
+            <strong>BSIT · Class of 2027</strong>
+          </div>
         </div>
+      </div>
+
+      <div class="wrap">
+        <dl class="hero-stats" aria-label="Portfolio highlights">
+          <div>
+            <dt>Deployed projects</dt>
+            <dd>02</dd>
+          </div>
+          <div>
+            <dt>Certifications</dt>
+            <dd>06</dd>
+          </div>
+          <div>
+            <dt>Core disciplines</dt>
+            <dd>03</dd>
+          </div>
+          <div>
+            <dt>Expected graduation</dt>
+            <dd>2027</dd>
+          </div>
+        </dl>
       </div>
     </section>
 
-    <section id="about">
+    <section id="about" class="section">
       <div class="wrap">
         <div class="section-head">
-          <div><div class="kicker">Background</div><h2 class="section-title">Preparing for my<br>first IT opportunity.</h2></div>
-          <p class="section-note">My education and internship objective, with an emphasis on practical IT support and development skills.</p>
+          <div>
+            <p class="kicker">01 · Background</p>
+            <h2 class="section-title">A professional foundation<br>in technology.</h2>
+          </div>
+          <p class="section-note">
+            My education and professional profile, built around dependable IT support,
+            structured problem-solving, and practical software development.
+          </p>
         </div>
+
         <div class="about-grid">
           <article class="panel">
+            <div class="panel-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/><path d="M22 10v6"/></svg>
+            </div>
             <h3>Education</h3>
-            <p><strong>Saint Joseph College</strong><br>Bachelor of Science in Information Technology (BSIT)<br>Fourth Year Student · Expected Graduation: 2027</p>
+            <p><strong>Saint Joseph College</strong><br>Bachelor of Science in Information Technology (BSIT)<br>Fourth Year · Expected Graduation: 2027</p>
           </article>
+
           <article class="panel">
-            <h3>Career objective</h3>
-            <p>I'm seeking an IT internship to apply my knowledge of computer hardware, operating systems, networking, and web development. I hope to gain practical experience, strengthen my problem-solving skills, and contribute to an organization's IT operations.</p>
-            <div class="focus-list"><span class="chip">IT Support</span><span class="chip">Networking</span><span class="chip">Web Development</span></div>
+            <div class="panel-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 6v6c0 5 3.4 8.4 8 10 4.6-1.6 8-5 8-10V6l-8-4Z"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
+            <h3>Professional profile</h3>
+            <p>
+              I bring a solid foundation in computer hardware, operating systems, networking,
+              and web development. I approach every task methodically, communicate clearly,
+              and take ownership of delivering reliable, well-documented solutions that
+              support users and business operations.
+            </p>
+            <div class="focus-list">
+              <span class="chip">IT Support</span>
+              <span class="chip">Networking</span>
+              <span class="chip">Web Development</span>
+            </div>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="projects" id="projects">
+    <section class="projects section" id="projects">
       <div class="wrap">
         <div class="section-head">
-          <div><div class="kicker">Selected work</div><h2 class="section-title">Projects I've worked on.</h2></div>
-          <p class="section-note">Academic projects and hands-on laboratory activities, with technologies and contributions noted below.</p>
+          <div>
+            <p class="kicker">02 · Selected work</p>
+            <h2 class="section-title">Projects built to<br>solve real problems.</h2>
+          </div>
+          <p class="section-note">
+            Web applications designed and developed end to end, with the technologies
+            and key features noted for each build.
+          </p>
         </div>
+
         <div class="project-grid">
           <article class="project">
-            <div class="project-art">
-              <img src="image/Basic_Library_System_Pic.png" alt="Library shelves filled with books">
-              
+            <div class="project-art" aria-hidden="true">
+              <span class="project-number">01</span>
+              <span class="project-mark">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg>
+              </span>
             </div>
             <div class="project-body">
-              <div class="project-type">Academic Project · Web Development</div>
+              <p class="project-type">Web Application · Full Stack</p>
               <h3>Library Management System</h3>
-              <p>Built a web-based system to manage book records, with CRUD operations, book search, borrowing and returning features, and a login system.</p>
-              <div class="project-footer"><span class="tech">PHP · HTML · CSS · MySQL</span><a class="project-link" href="https://basiclibrarysys.infinityfree.io" target="_blank" rel="noopener">View project ↗</a></div>
+              <p>
+                A web-based system for managing book records, with complete CRUD operations,
+                book search, borrowing and returning workflows, and a secure login system.
+              </p>
+              <ul class="project-highlights" aria-label="Key features">
+                <li>Book records &amp; search</li>
+                <li>Borrow / return tracking</li>
+                <li>User authentication</li>
+              </ul>
+              <div class="project-footer">
+                <span class="tech">PHP · HTML · CSS · MySQL</span>
+                <a class="project-link" href="https://basiclibrarysys.infinityfree.io" target="_blank" rel="noopener">View project <span aria-hidden="true">↗</span></a>
+              </div>
             </div>
           </article>
+
           <article class="project">
-            <div class="project-art">
-              <img src="image/pos_pic.png" alt="Point of sale terminal">
-              
+            <div class="project-art" aria-hidden="true">
+              <span class="project-number">02</span>
+              <span class="project-mark">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M7 20h10M12 16v4M7 8h4M7 12h7"/></svg>
+              </span>
             </div>
             <div class="project-body">
-              <div class="project-type">Academic Project · Web Development</div>
+              <p class="project-type">Business Application · Web Development</p>
               <h3>Point of Sale (POS) System</h3>
-              <p>Created product management and sales features, including transaction totals, receipt generation, and sales reports.</p>
-              <div class="project-footer"><span class="tech">PHP · HTML · CSS · MySQL</span><a class="project-link" href="https://basicpossys.infinityfreeapp.com/login.php" target="_blank" rel="noopener">View project ↗</a></div>
+              <p>
+                A point-of-sale platform with product management and sales features, including
+                transaction totals, receipt generation, and sales reporting for daily operations.
+              </p>
+              <ul class="project-highlights" aria-label="Key features">
+                <li>Product management</li>
+                <li>Receipt generation</li>
+                <li>Sales reports</li>
+              </ul>
+              <div class="project-footer">
+                <span class="tech">PHP · HTML · CSS · MySQL</span>
+                <a class="project-link" href="https://basicpossys.infinityfreeapp.com/login.php" target="_blank" rel="noopener">View project <span aria-hidden="true">↗</span></a>
+              </div>
             </div>
           </article>
-          
         </div>
       </div>
     </section>
 
-    <section id="skills">
+    <section id="skills" class="section">
       <div class="wrap">
         <div class="section-head">
-          <div><div class="kicker">My toolkit</div><h2 class="section-title">Skills & technologies.</h2></div>
-          <p class="section-note">Technical skills developed through coursework, projects, and hands-on practice.</p>
+          <div>
+            <p class="kicker">03 · Capabilities</p>
+            <h2 class="section-title">Skills &amp; technologies.</h2>
+          </div>
+          <p class="section-note">
+            A practical technical toolkit developed through coursework, projects, and
+            hands-on practice.
+          </p>
         </div>
+
         <div class="skills-grid">
-          <article class="skill-card"><div class="symbol">01</div><h3>Programming</h3><p>Basic Python, Java, and JavaScript.</p></article>
-          <article class="skill-card"><div class="symbol">02</div><h3>Web Development</h3><p>HTML, basic CSS, and basic PHP; foundational web application development.</p></article>
-          <article class="skill-card"><div class="symbol">03</div><h3>Hardware & Maintenance</h3><p>Basic hardware troubleshooting, computer assembly and disassembly, and component identification.</p></article>
-          <article class="skill-card"><div class="symbol">04</div><h3>Operating Systems</h3><p>Operating system installation and configuration, with basic Windows troubleshooting.</p></article>
-          <article class="skill-card"><div class="symbol">05</div><h3>Networking</h3><p>Basic networking concepts, LAN, TCP/IP, and network fundamentals.</p></article>
-          <article class="skill-card"><div class="symbol">06</div><h3>Database & AI Tools</h3><p>MySQL and basic SQL; familiarity with generative AI tools and prompt engineering.</p></article>
+          <article class="skill-card">
+            <div class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-6 6 6 6M16 6l6 6-6 6M14 4l-4 16"/></svg>
+            </div>
+            <div class="skill-meta">01</div>
+            <h3>Programming</h3>
+            <p>Foundational Python, Java, and JavaScript for scripting and problem-solving.</p>
+          </article>
+
+          <article class="skill-card">
+            <div class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M6 6.5h.01M9 6.5h.01M6 13h6M6 16h3"/></svg>
+            </div>
+            <div class="skill-meta">02</div>
+            <h3>Web Development</h3>
+            <p>HTML, CSS, and PHP for building responsive, database-driven web applications.</p>
+          </article>
+
+          <article class="skill-card">
+            <div class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg>
+            </div>
+            <div class="skill-meta">03</div>
+            <h3>Hardware &amp; Maintenance</h3>
+            <p>Hardware troubleshooting, computer assembly and disassembly, and component identification.</p>
+          </article>
+
+          <article class="skill-card">
+            <div class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/><path d="m8 8 2 2-2 2M13 12h3"/></svg>
+            </div>
+            <div class="skill-meta">04</div>
+            <h3>Operating Systems</h3>
+            <p>Operating system installation and configuration, with Windows troubleshooting.</p>
+          </article>
+
+          <article class="skill-card">
+            <div class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5V12M12 12 6.8 16.8M12 12l5.2 4.8"/></svg>
+            </div>
+            <div class="skill-meta">05</div>
+            <h3>Networking</h3>
+            <p>Networking fundamentals including LAN architecture, TCP/IP, and network configuration.</p>
+          </article>
+
+          <article class="skill-card">
+            <div class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg>
+            </div>
+            <div class="skill-meta">06</div>
+            <h3>Database &amp; AI Tools</h3>
+            <p>MySQL and SQL fundamentals, plus applied knowledge of generative AI tools and prompt engineering.</p>
+          </article>
         </div>
+
         <div class="personal-skills">
-          <h3>Personal Skills</h3>
+          <div>
+            <p class="kicker">Professional strengths</p>
+            <h3>How I work</h3>
+          </div>
           <div class="focus-list" aria-label="Personal skills">
-            <span class="chip">Problem-Solving</span><span class="chip">Critical Thinking</span><span class="chip">Attention to Detail</span><span class="chip">Communication</span><span class="chip">Teamwork</span><span class="chip">Time Management</span><span class="chip">Adaptability</span>
+            <span class="chip">Problem-Solving</span>
+            <span class="chip">Critical Thinking</span>
+            <span class="chip">Attention to Detail</span>
+            <span class="chip">Communication</span>
+            <span class="chip">Teamwork</span>
+            <span class="chip">Time Management</span>
+            <span class="chip">Adaptability</span>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="certifications">
+    <section id="certifications" class="section section-alt">
       <div class="wrap">
         <div class="section-head">
-          <div><div class="kicker">Professional development</div><h2 class="section-title">Certifications & training.</h2></div>
-          <p class="section-note">Credentials completed through Cisco Networking Academy.</p>
+          <div>
+            <p class="kicker">04 · Credentials</p>
+            <h2 class="section-title">Certifications &amp; training.</h2>
+          </div>
+          <p class="section-note">
+            Verified credentials completed through Cisco Networking Academy and
+            available on Credly.
+          </p>
         </div>
-        <div class="cert-grid">
-          <article class="cert-card">
+
+        <div class="cert-card">
+          <div class="cert-card-head">
             <h3>Cisco Networking Academy</h3>
-            <div class="cisco-cert-grid">
-              <article class="cisco-cert-item">
-                <div class="certificate-image"><img src="https://images.credly.com/images/af8c6b4e-fc31-47c4-8dcb-eb7a2065dc5b/I2CS__1_.png" alt="Introduction to Cybersecurity certificate badge" loading="lazy" decoding="async"></div>
-                <h4><a href="https://www.credly.com/badges/26513f70-754a-4d23-9924-e1df5ba96871" target="_blank" rel="noopener">Introduction to Cybersecurity</a></h4>
-                <span class="cert-date">Nov. 10, 2026</span>
-              </article>
-              <article class="cisco-cert-item">
-                <div class="certificate-image"><img src="https://images.credly.com/size/680x680/images/19e742ef-13be-4d26-87ed-ac8f5fd0643c/image.png" alt="Computer Hardware Basics certificate badge" loading="lazy" decoding="async"></div>
-                <h4><a href="https://www.credly.com/badges/41b05a3f-3978-4aec-b3c5-7697fc432245" target="_blank" rel="noopener">Computer Hardware Basics</a></h4>
-                <span class="cert-date">Sep. 30, 2026</span>
-              </article>
-              <article class="cisco-cert-item">
-                <div class="certificate-image"><img src="https://images.credly.com/images/70cc28ef-542c-4ce2-8bad-e8d95daf5138/blob" alt="Operating Systems Support certificate badge" loading="lazy" decoding="async"></div>
-                <h4><a href="https://www.credly.com/badges/acfbae87-0e17-40dc-a5f4-64993eb1adb4" target="_blank" rel="noopener">Operating Systems Support</a></h4>
-                <span class="cert-date">Oct. 2, 2026</span>
-              </article>
-              <article class="cisco-cert-item">
-                <div class="certificate-image"><img src="https://images.credly.com/images/0eeee9e5-b14b-4e82-97c0-199a6fdac5a1/blob" alt="Core Generative AI Skills certificate badge" loading="lazy" decoding="async"></div>
-                <h4><a href="https://www.credly.com/badges/b1ecc535-9ada-4a8f-b50c-bcb7bf5340a7" target="_blank" rel="noopener">Core Generative AI Skills</a></h4>
-                <span class="cert-date">Oct. 27, 2026</span>
-              </article>
-              <article class="cisco-cert-item">
-                <div class="certificate-image"><img src="https://images.credly.com/images/cafee69a-0443-4054-9916-e6644dd75961/blob" alt="Prompt Like an Engineer certificate badge" loading="lazy" decoding="async"></div>
-                <h4><a href="https://www.credly.com/badges/26fc67bd-7e82-4e28-851c-b4f15c521729" target="_blank" rel="noopener">Prompt Like an Engineer</a></h4>
-                <span class="cert-date">Oct. 10, 2026</span>
-              </article>
-              <article class="cisco-cert-item">
-                <div class="certificate-image"><img src="https://images.credly.com/images/e2d12302-10f9-40d4-8ff1-066a7008b61d/blob" alt="Introduction to Modern AI certificate badge" loading="lazy" decoding="async"></div>
-                <h4><a href="https://www.credly.com/badges/38cd65b1-a8ad-4f16-b2e6-11293c098788" target="_blank" rel="noopener">Introduction to Modern AI</a></h4>
-                <span class="cert-date">Oct. 10, 2026</span>
-              </article>
-            </div>
-          </article>
+            <span class="cert-count">6 credentials</span>
+          </div>
+          <div class="cisco-cert-grid">
+            <article class="cisco-cert-item">
+              <div class="certificate-image">
+                <img src="https://images.credly.com/images/af8c6b4e-fc31-47c4-8dcb-eb7a2065dc5b/I2CS__1_.png" alt="Introduction to Cybersecurity certificate badge" loading="lazy" decoding="async">
+              </div>
+              <h4><a href="https://www.credly.com/badges/26513f70-754a-4d23-9924-e1df5ba96871" target="_blank" rel="noopener">Introduction to Cybersecurity</a></h4>
+              <span class="cert-date">Nov. 10, 2026</span>
+            </article>
+
+            <article class="cisco-cert-item">
+              <div class="certificate-image">
+                <img src="https://images.credly.com/size/680x680/images/19e742ef-13be-4d26-87ed-ac8f5fd0643c/image.png" alt="Computer Hardware Basics certificate badge" loading="lazy" decoding="async">
+              </div>
+              <h4><a href="https://www.credly.com/badges/41b05a3f-3978-4aec-b3c5-7697fc432245" target="_blank" rel="noopener">Computer Hardware Basics</a></h4>
+              <span class="cert-date">Sep. 30, 2026</span>
+            </article>
+
+            <article class="cisco-cert-item">
+              <div class="certificate-image">
+                <img src="https://images.credly.com/images/70cc28ef-542c-4ce2-8bad-e8d95daf5138/blob" alt="Operating Systems Support certificate badge" loading="lazy" decoding="async">
+              </div>
+              <h4><a href="https://www.credly.com/badges/acfbae87-0e17-40dc-a5f4-64993eb1adb4" target="_blank" rel="noopener">Operating Systems Support</a></h4>
+              <span class="cert-date">Oct. 2, 2026</span>
+            </article>
+
+            <article class="cisco-cert-item">
+              <div class="certificate-image">
+                <img src="https://images.credly.com/images/0eeee9e5-b14b-4e82-97c0-199a6fdac5a1/blob" alt="Core Generative AI Skills certificate badge" loading="lazy" decoding="async">
+              </div>
+              <h4><a href="https://www.credly.com/badges/b1ecc535-9ada-4a8f-b50c-bcb7bf5340a7" target="_blank" rel="noopener">Core Generative AI Skills</a></h4>
+              <span class="cert-date">Oct. 27, 2026</span>
+            </article>
+
+            <article class="cisco-cert-item">
+              <div class="certificate-image">
+                <img src="https://images.credly.com/images/cafee69a-0443-4054-9916-e6644dd75961/blob" alt="Prompt Like an Engineer certificate badge" loading="lazy" decoding="async">
+              </div>
+              <h4><a href="https://www.credly.com/badges/26fc67bd-7e82-4e28-851c-b4f15c521729" target="_blank" rel="noopener">Prompt Like an Engineer</a></h4>
+              <span class="cert-date">Oct. 10, 2026</span>
+            </article>
+
+            <article class="cisco-cert-item">
+              <div class="certificate-image">
+                <img src="https://images.credly.com/images/e2d12302-10f9-40d4-8ff1-066a7008b61d/blob" alt="Introduction to Modern AI certificate badge" loading="lazy" decoding="async">
+              </div>
+              <h4><a href="https://www.credly.com/badges/38cd65b1-a8ad-4f16-b2e6-11293c098788" target="_blank" rel="noopener">Introduction to Modern AI</a></h4>
+              <span class="cert-date">Oct. 10, 2026</span>
+            </article>
+          </div>
         </div>
       </div>
     </section>
 
     <section class="contact" id="contact">
-      <div class="wrap">
-        <div class="kicker">Let's connect</div>
-        <h2 class="section-title">Have a project or opportunity?</h2>
-        <p class="contact-copy">I'm open to learning opportunities, collaboration, and conversations related to IT, networking, and support.</p>
-        <div class="actions">
-          <a class="btn btn-light" href="mailto:my@gmail.com">Email me</a>
-          <a class="btn btn-light" href="https://github.com/" target="_blank" rel="noopener">GitHub profile ↗</a>
-          <a class="btn btn-light" href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <div class="wrap contact-inner">
+        <div>
+          <p class="kicker">05 · Contact</p>
+          <h2 class="section-title">Let's work together.</h2>
+          <p class="contact-copy">
+            I'm open to professional opportunities, collaborations, and conversations
+            about IT, networking, and software development. Feel free to reach out.
+          </p>
+        </div>
+        <div class="contact-actions">
+          <a class="btn btn-primary" href="mailto:my@gmail.com">Email me</a>
+          <a class="btn btn-light" href="https://github.com/" target="_blank" rel="noopener">GitHub profile <span aria-hidden="true">↗</span></a>
+          <a class="btn btn-light" href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
         </div>
       </div>
     </section>
   </main>
 
-  <footer>
-    <div class="wrap footer-inner"><span>© <span id="year"></span> Charles. All rights reserved.</span><span>Designed with purpose · Built with HTML & CSS</span></div>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>© <span id="year"></span> Charles. All rights reserved.</span>
+      <span>Designed with purpose · Built with HTML, CSS &amp; JavaScript</span>
+    </div>
   </footer>
-
-  <script>
-const menuButton = document.getElementById('menuButton');
-const navLinks = document.getElementById('navLinks');
-
-menuButton.addEventListener('click', () => {
-  const isOpen = navLinks.classList.toggle('open');
-  menuButton.setAttribute('aria-expanded', String(isOpen));
-});
-
-navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
-  navLinks.classList.remove('open');
-  menuButton.setAttribute('aria-expanded', 'false');
-}));
-
-document.getElementById('year').textContent = new Date().getFullYear();
-
-const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-if ('IntersectionObserver' in window && !prefersReducedMotion) {
-  const revealObserver = new IntersectionObserver((entries, observer) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible');
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.12 });
-
-  const revealElements = document.querySelectorAll(
-    '.hero-intro, .hero-photo-wrap, .section-head, .panel, .project, .skill-card, .cert-card'
-  );
-
-  revealElements.forEach(element => {
-    element.classList.add('reveal');
-    revealObserver.observe(element);
-  });
-
-  document.body.classList.add('reveal-ready');
-}
-  </script>
 </body>
 </html>
